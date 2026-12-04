@@ -1,0 +1,12 @@
+{
+  "name": "Oblivion Code",
+  "short_name": "Oblivion Code",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
