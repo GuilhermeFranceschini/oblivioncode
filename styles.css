@@ -228,8 +228,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: absolute; left: 50%; bottom: 0; translate: -50% 0;
   height: min(88%, 860px); aspect-ratio: 3 / 4; margin: 0;
   filter: drop-shadow(0 0 28px rgba(139,92,246,.35)) drop-shadow(0 30px 60px rgba(0,0,0,.6));
-  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  /* Base some no fundo e as laterais também: os braços vêm cortados na borda do PNG,
+     então o degradê lateral evita a "parede" reta nos ombros */
+  -webkit-mask-image:
+    linear-gradient(180deg, #000 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, #000 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
 }
 .hero-figure-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
 
@@ -707,7 +715,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .js-motion .hero h1,
 .js-motion .hero .eyebrow, .js-motion .hero .lead,
 .js-motion .hero-ctas, .js-motion .hero-trust, .js-motion .hero .stats,
-.js-motion .hero-word, .js-motion .hero-figure, .js-motion .hero-copy { opacity: 0; }
+.js-motion .hero-word, .js-motion .hero-figure-img, .js-motion .hero-copy { opacity: 0; }
 /* Máscara por palavra: a palavra sobe de dentro da própria linha */
 .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .split-inner { display: inline-block; transform-origin: 0 100%; }

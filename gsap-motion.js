@@ -101,11 +101,12 @@
       gsap.set(q(".eyebrow, .lead, .hero-ctas > *, .hero-trust li"), { autoAlpha: 0, y: 18 });
       gsap.set(stats, { autoAlpha: 0, y: 24 });
       // Camadas do palco: palavra gigante, personagem e painel de vidro
-      var word = hero.querySelector(".hero-word"), figure = hero.querySelector(".hero-figure");
+      var word = hero.querySelector(".hero-word"), figure = hero.querySelector(".hero-figure-img");
       var panels = q(".hero-copy, .stats");
-      // Centralização em xPercent (relativa): o GSAP converteria o "translate: -50%" do CSS
-      // em pixels fixos, e o personagem sairia do meio ao redimensionar a tela
-      gsap.set([word, figure], { x: 0, xPercent: -50 });
+      // A palavra é centralizada em xPercent (relativo): o GSAP converteria o "translate: -50%"
+      // do CSS em pixels fixos, e ela sairia do meio ao redimensionar a tela.
+      // O personagem anima só a imagem de dentro; o <figure> fica centrado pelo CSS.
+      gsap.set(word, { x: 0, xPercent: -50 });
       gsap.set(word, { autoAlpha: 0, scale: 1.08 });
       gsap.set(figure, { autoAlpha: 0, yPercent: 8 });
       gsap.set(panels, { autoAlpha: 0, y: 28 });
