@@ -748,3 +748,10 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .btn-inner { transform: none !important; }
   [data-zoom-in] { opacity: 1 !important; scale: 1 !important; }
 }
+
+/* Botão flutuante de WhatsApp (escondido enquanto data-whatsapp estiver vazio) */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px; background: #25d366; color: #fff; font: 700 .95rem/1 var(--font-display, sans-serif); text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,.35); transition: transform .2s ease; }
+.wa-float:hover, .wa-float:focus-visible { transform: translateY(-2px); }
+.wa-float[hidden] { display: none; }
+@media (max-width: 374px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+.stats dd.stat-price { white-space: nowrap; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
