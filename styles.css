@@ -755,3 +755,56 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .wa-float[hidden] { display: none; }
 @media (max-width: 374px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
 .stats dd.stat-price { white-space: nowrap; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); }
+
+/* ============ Hero · botões flutuantes de vidro (conversão) ============ */
+.hero-float { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hf {
+  position: absolute; pointer-events: auto; display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 18px; color: var(--text); text-decoration: none;
+  background: linear-gradient(160deg, rgba(243,238,255,.14), rgba(243,238,255,.04) 70%);
+  border: 1px solid rgba(243,238,255,.18);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -12px rgba(0,0,0,.65), 0 0 30px -10px var(--purple-glow);
+  font-family: var(--font-display); line-height: 1.15;
+  animation: hf-float 6s ease-in-out infinite;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.hf b { display: block; font-weight: 700; font-size: .95rem; }
+.hf small { display: block; font-size: .72rem; color: #cfc6e6; font-family: var(--font-body); }
+a.hf:hover, a.hf:focus-visible { border-color: rgba(180,156,255,.6); }
+.hf-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.2), 0 0 12px #22c55e; flex: none; }
+.hf-price { flex-direction: column; align-items: flex-start; gap: 2px; animation-delay: -2s; }
+.hf-price b { font-size: 1.35rem; background: linear-gradient(180deg, #fff, var(--purple-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hf-time { font-weight: 600; font-size: .85rem; padding: 10px 14px; border-radius: 999px; animation-delay: -4s; }
+.hf-bolt { color: #fbbf24; }
+.hf-cta {
+  background: linear-gradient(160deg, rgba(139,92,246,.75), rgba(91,33,182,.6));
+  border-color: rgba(196,181,253,.55); padding: 10px 18px 10px 10px; border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 18px 40px -10px rgba(91,33,182,.8), 0 0 40px -6px var(--purple-glow);
+  animation-delay: -1s;
+}
+.hf-cta small { color: #ede9fe; }
+.hf-cta-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #25d366; flex: none; }
+.hf-cta-ico svg { width: 22px; height: 22px; color: #fff; }
+@keyframes hf-float { 50% { transform: translateY(-8px); } }
+/* desktop: em volta do personagem, entre a copy e os números */
+.hf-proof { right: 23%; top: 17%; }
+.hf-price { display: none; }
+.hf-time  { left: 46%; top: 64%; }
+.hf-cta   { display: none; }
+@media (max-width: 1023px) {
+  .hero-float { bottom: auto; height: clamp(440px, 118vw, 720px); }
+  .hf { padding: 9px 12px; gap: 9px; border-radius: 14px; }
+  .hf b { font-size: .8rem; } .hf small { font-size: .64rem; }
+  .hf-proof { left: 12px; top: 34%; }
+  .hf-price { display: inline-flex; right: 12px; left: auto; top: 46%; }
+  .hf-price b { font-size: 1.05rem; }
+  .hf-time  { display: none; }
+  .hf-cta   { display: inline-flex; left: 50%; top: 63%; translate: -50% 0; padding: 8px 16px 8px 8px; white-space: nowrap; }
+  .hf-cta b { font-size: .92rem; }
+  .hf-cta-ico { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .hf { animation: none; } }
+/* o botão verde fixo sai de cena enquanto a hero (que já tem o CTA) está visível */
+.wa-float { transition: transform .25s ease, opacity .25s ease; }
+.wa-float.wa-away { opacity: 0; transform: translateY(20px); pointer-events: none; }

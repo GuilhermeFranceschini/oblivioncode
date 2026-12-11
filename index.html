@@ -191,6 +191,22 @@
         <div class="hero-grain"></div>
       </div>
 
+
+      <!-- 6 · Botões flutuantes de vidro em volta do personagem (a imagem não muda de lugar) -->
+      <div class="hero-float">
+        <a class="hf hf-proof" href="#projetos">
+          <span class="hf-dot" aria-hidden="true"></span>
+          <span class="hf-txt"><b>Cliente real em Birigui</b><small>Ver o site do Inkeemih ↗</small></span>
+        </a>
+        <a class="hf hf-price" href="#comprar">
+          <small>Preço fixo</small><b>R$ 599,90</b><small>hospedagem grátis</small>
+        </a>
+        <span class="hf hf-time"><span class="hf-bolt" aria-hidden="true">⚡</span>No ar em 3 dias</span>
+        <a class="hf hf-cta" href="https://wa.me/5518996037729?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Oblivion%20Code%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-wa-hero>
+          <span class="hf-cta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></span><span><b>Quero meu site</b><small>Resposta rápida no WhatsApp</small></span>
+        </a>
+      </div>
+
       <div class="container hero-inner">
         <div class="hero-copy glass">
             <p class="welcome" data-scramble data-duration="1.2">Sejam bem vindos</p>
@@ -198,7 +214,7 @@
             <h1 id="hero-title">Sites e sistemas para empresas, <span class="text-gradient">feitos sob medida</span></h1>
             <p class="lead">Da landing page que precisa estar no ar esta semana ao sistema que vai organizar toda a sua empresa: criamos sites profissionais e sistemas web rápidos, seguros e pensados para atrair clientes. Em Birigui-SP e região.</p>
             <div class="hero-ctas">
-              <a href="#servicos" class="btn btn-motion" data-magnetic><span class="btn-inner">
+              <a href="https://wa.me/5518996037729?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Oblivion%20Code%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn btn-motion" data-magnetic><span class="btn-inner">
                 <span class="btn-motion-circle" aria-hidden="true"></span>
                 <svg class="icon btn-motion-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 <span class="btn-motion-label">Quero meu site</span></span>
@@ -530,6 +546,10 @@
       if (!n) return;
       a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(a.getAttribute("data-wa-text"));
       a.hidden = false;
+      var hero = document.querySelector(".hero");
+      if (hero && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { a.classList.toggle("wa-away", e[0].isIntersecting); }, { threshold: .35 }).observe(hero);
+      }
     })();
   </script>
 
